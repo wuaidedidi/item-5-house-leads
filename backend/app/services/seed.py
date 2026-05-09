@@ -35,7 +35,9 @@ DEFAULT_SEGMENTS = [
 
 def ensure_seed_data(session: Session):
     ensure_segments(session)
+    session.flush()
     ensure_users(session)
+    session.flush()
     ensure_targets(session)
     ensure_demo_leads(session)
     session.flush()
